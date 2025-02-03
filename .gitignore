@@ -1,0 +1,21 @@
+# KiCad local and generated files
+*-backups/
+*-bak
+*.kicad_prl
+*.kicad_pro-bak
+fp-info-cache
+
+# Plot and manufacturing output regenerated from the PCB source
+hardware/exports/gerbers/
+hardware/exports/*.gbr
+hardware/exports/*.drl
+hardware/exports/*.zip
+
+# Blender autosaves and local renders
+*.blend1
+*.blend2
+enclosure/blender/renders/
+
+# Editor and operating-system noise
+.DS_Store
+.vscode/
