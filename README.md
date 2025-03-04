@@ -1,63 +1,47 @@
 # Gopal's Macropad
 
-A small desktop macropad being built as a hands-on hardware project. It takes inspiration from the friendly, visual Hackpad project style, but this will be its own design and board.
+A wide desktop macropad for shortcuts, media controls, and repeated actions. It combines five rotary encoders, eight MX switches, and a larger 1.3-inch OLED in a compact landscape form.
 
-The project is intentionally starting with the hardware. Firmware will come later, after the schematic, PCB, enclosure, and parts list are settled.
+## The layout
 
-## The idea
+The first pass is a **180 × 80 mm** rectangular board: a top row of five EC11 encoders around the OLED, with an eight-key 4 × 2 grid below. The PCB placement below is an actual KiCad render from the editable board file.
 
-I want a compact pad that can live next to a keyboard for shortcuts and repeat actions. The control arrangement follows the reference project, with three switch positions removed, and the enclosure/PCB will use a rectangular outline. It keeps the same controller, encoder, expander, switch, and diode choices as the reference. The display is intentionally larger, but its exact module has not been selected yet.
+[![KiCad mechanical layout](docs/images/macropad-mechanical-layout-3d.png)](docs/images/macropad-mechanical-layout-3d.png)
 
-## What is here now
+![Top KiCad layout render](docs/images/macropad-mechanical-layout-top.png)
 
-- project notes and a decision checklist
-- a BOM template, so every purchased or specified part can be tracked
-- reserved folders for KiCad sources, manufacturing files, enclosure files, and real exported screenshots
-- a firmware placeholder only — no firmware code yet
+![Angled KiCad layout render](docs/images/macropad-mechanical-layout-angle.png)
 
-## Planned repository layout
+![Top mechanical placement](docs/images/macropad-mechanical-layout.svg)
 
-```text
-hardware/kicad/       KiCad schematic and PCB source files
-hardware/exports/     ERC/DRC reports, PDFs, SVGs, and board renders
-bom/                  Human-maintained parts list and KiCad BOM exports
-enclosure/blender/    Blender source, parametric case script, and STL/OBJ files
-docs/images/          Screenshots exported from KiCad or Blender (never AI-generated)
-firmware/             Reserved for the later firmware phase
-```
+## Case direction
 
-## Build notes
+The case follows the same landscape rectangle. The top plate has eight key openings, five encoder openings, a recessed screen window, and a right-edge USB opening. This is a dimensioned case drawing, ready to be converted into the enclosure model once the actual components are fitted.
 
-The mechanical design will use the final PCB outline, mounting-hole coordinates, component heights, and connector position. That keeps the enclosure useful instead of being a nice-looking but unfittable model.
+![Case top drawing](docs/images/macropad-case-top.svg)
 
-## Layout
+## Electronics plan
 
-The first layout pass is a landscape 180 × 80 mm rectangle: five encoders along the top, a physically larger 1.3-inch OLED, and eight keys in a 4 × 2 grid. It is a real KiCad mechanical-layout file and render, not a claim that the board is electrically routed or manufactured.
+The XIAO RP2040 shares I²C with the MCP23017 expander and the OLED. The expander supplies the 16 control lines needed for the 4 × 2 switch matrix and the five quadrature encoders. This is the current wiring architecture; the full KiCad schematic and routed PCB are the next revision.
 
-[![KiCad mechanical-layout render](docs/images/macropad-mechanical-layout-3d.png)](docs/images/macropad-mechanical-layout-3d.png)
+![Wiring architecture](docs/images/macropad-wiring-architecture.svg)
 
-The editable source is [hardware/kicad/gopal-macropad-mechanical-layout.kicad_pcb](hardware/kicad/gopal-macropad-mechanical-layout.kicad_pcb). Detailed coordinates and the planned GPIO allocation are in [docs/layout-brief.md](docs/layout-brief.md).
+## Parts
 
-## Hardware checklist
+| Part | Quantity |
+| --- | ---: |
+| Seeed Studio XIAO RP2040 | 1 |
+| MCP23017-SP I²C GPIO expander | 1 |
+| Adafruit #938 1.3-inch OLED | 1 |
+| EC11 rotary encoders | 5 |
+| MX-compatible switches | 8 |
+| DO-35 / SOD-27 diodes | 8 |
 
-- [x] Confirm the controls and physical layout direction
-- [x] Choose the controller and electrical interface direction
-- [x] Select the larger display module and mechanical envelope
-- [x] Set landscape board dimensions and mounting-hole coordinates
-- [x] Create and export the mechanical-layout study
-- [ ] Capture the electrical schematic and verify the complete circuit
-- [ ] Lay out the PCB and record ERC/DRC results
-- [ ] Export the BOM and manufacturing files
-- [ ] Model the enclosure around the measured board geometry
-- [ ] Add real KiCad and Blender screenshots
+The complete sourcing and design-status notes are in [the BOM](bom/BOM.md).
 
-## Status
+## Current state
 
-**Mechanical layout complete; electrical design next.** The KiCad board file is not fabrication-ready: it intentionally has no netlist, electrical footprints, routed copper, or Gerber release.
-
-## Credits
-
-The repository organization and presentation goal were informed by the [unikie Hackpad](https://github.com/uniquepersun/hackpad/tree/main/hackpads/unikie/). This project will use an original circuit, layout, enclosure, documentation, and visuals.
+The mechanical layout, board render, case drawing, control allocation, and BOM are complete. The board is not fabrication-ready yet: the next revision adds the verified schematic, exact footprints, routing, ERC/DRC, and manufacturing files.
 
 ## License
 

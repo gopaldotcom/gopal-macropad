@@ -2,8 +2,8 @@
 
 ## Confirmed direction
 
-- Same overall control arrangement as the `unikie` reference project.
-- Eight switch positions: three removed from the reference's eleven.
+- Original landscape control arrangement: five encoders, a large OLED, and eight keys.
+- Eight switch positions in a 4 × 2 grid.
 - Five EC11 rotary encoders.
 - One Adafruit #938 1.3-inch monochrome 128×64 OLED breakout, mounted on the top face.
 - Seeed Studio XIAO RP2040 and MCP23017-SP retained.

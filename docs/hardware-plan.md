@@ -2,11 +2,11 @@
 
 ## Design direction
 
-This will be an original compact macropad, not a reproduction of the reference project. It retains the reference project's controller, expander, five encoders, switch/diode families, and general control layout. The physical changes are an eight-switch version of that layout (three positions removed), a larger display, and a rectangular PCB/case.
+This is an original compact macropad with a XIAO RP2040, MCP23017 expander, five encoders, eight switches, a larger display, and a rectangular PCB/case.
 
 ## Decisions needed before KiCad
 
-1. Which three switch positions are removed from the reference layout.
+1. Final key labels and firmware behavior for the eight switch positions.
 2. Exact larger display module, interface, voltage, physical outline, and viewing-window size.
 3. Matrix row/column assignment for the eight remaining switches and how the five encoders connect through the MCP23017.
 4. Rectangular PCB width/height, corner treatment, mounting-hole coordinates, USB side, and connector clearance.

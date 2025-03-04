@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="720" viewBox="0 0 180 90">
+  <rect width="180" height="90" fill="#10151c"/>
+  <style>text{font-family:Arial,sans-serif;fill:#d6e5e5;text-anchor:middle}.title{font-size:5px;font-weight:bold}.label{font-size:3px}.small{font-size:2.2px;fill:#aabcc0}.box{fill:#1d2830;stroke:#59d8b1;stroke-width:.6}.wire{stroke:#59d8b1;stroke-width:.7;fill:none}.signal{stroke:#e7b75f;stroke-width:.6;fill:none}</style>
+  <text x="90" y="10" class="title">MACROPAD WIRING ARCHITECTURE</text>
+  <rect x="10" y="32" width="35" height="25" rx="2" class="box"/><text x="27.5" y="42" class="label">XIAO</text><text x="27.5" y="47" class="label">RP2040</text><text x="27.5" y="52" class="small">3.3 V • SDA • SCL</text>
+  <rect x="72" y="28" width="38" height="32" rx="2" class="box"/><text x="91" y="39" class="label">MCP23017-SP</text><text x="91" y="45" class="small">I²C address 0x20</text><text x="91" y="50" class="small">16 GPIO lines</text>
+  <rect x="135" y="13" width="34" height="20" rx="2" class="box"/><text x="152" y="22" class="label">OLED #938</text><text x="152" y="27" class="small">I²C address 0x3C</text>
+  <rect x="135" y="43" width="34" height="18" rx="2" class="box"/><text x="152" y="51" class="label">4 × 2 KEY MATRIX</text><text x="152" y="56" class="small">6 GPIO lines</text>
+  <rect x="135" y="68" width="34" height="14" rx="2" class="box"/><text x="152" y="75" class="label">5 × EC11</text><text x="152" y="79" class="small">10 GPIO lines</text>
+  <path d="M45 39 H72 M45 44 H72" class="wire"/><text x="58.5" y="36" class="small">SDA / SCL</text>
+  <path d="M45 49 H58 V23 H135 M58 23 H72" class="wire"/><text x="95" y="20" class="small">shared I²C bus</text>
+  <path d="M110 44 H135" class="signal"/><path d="M110 53 H125 V75 H135" class="signal"/><text x="122" y="41" class="small">matrix lines</text><text x="122" y="72" class="small">encoder A/B</text>
+  <text x="90" y="88" class="small">Architecture only — schematic, footprints, and routing are the next hardware revision.</text>
+</svg>
