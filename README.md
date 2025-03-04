@@ -30,13 +30,22 @@ firmware/             Reserved for the later firmware phase
 
 The mechanical design will use the final PCB outline, mounting-hole coordinates, component heights, and connector position. That keeps the enclosure useful instead of being a nice-looking but unfittable model.
 
+## Layout
+
+The first layout pass is a landscape 180 × 80 mm rectangle: five encoders along the top, a physically larger 1.3-inch OLED, and eight keys in a 4 × 2 grid. It is a real KiCad mechanical-layout file and render, not a claim that the board is electrically routed or manufactured.
+
+[![KiCad mechanical-layout render](docs/images/macropad-mechanical-layout-3d.png)](docs/images/macropad-mechanical-layout-3d.png)
+
+The editable source is [hardware/kicad/gopal-macropad-mechanical-layout.kicad_pcb](hardware/kicad/gopal-macropad-mechanical-layout.kicad_pcb). Detailed coordinates and the planned GPIO allocation are in [docs/layout-brief.md](docs/layout-brief.md).
+
 ## Hardware checklist
 
 - [x] Confirm the controls and physical layout direction
 - [x] Choose the controller and electrical interface direction
-- [ ] Select the exact larger display module and footprint
-- [ ] Set rectangular board dimensions and mounting-hole coordinates
-- [ ] Capture the schematic in KiCad
+- [x] Select the larger display module and mechanical envelope
+- [x] Set landscape board dimensions and mounting-hole coordinates
+- [x] Create and export the mechanical-layout study
+- [ ] Capture the electrical schematic and verify the complete circuit
 - [ ] Lay out the PCB and record ERC/DRC results
 - [ ] Export the BOM and manufacturing files
 - [ ] Model the enclosure around the measured board geometry
@@ -44,7 +53,7 @@ The mechanical design will use the final PCB outline, mounting-hole coordinates,
 
 ## Status
 
-**Hardware planning.** No schematic, PCB, dimensions, electrical claims, or performance results have been added until they can be documented accurately.
+**Mechanical layout complete; electrical design next.** The KiCad board file is not fabrication-ready: it intentionally has no netlist, electrical footprints, routed copper, or Gerber release.
 
 ## Credits
 

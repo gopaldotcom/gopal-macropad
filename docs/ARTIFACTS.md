@@ -12,4 +12,11 @@ The files below are planned outputs, not evidence of completed work. Add each on
 | BOM CSV | KiCad BOM export plus manually verified supplier fields | `bom/` |
 | Gerber archive and drill files | Validated KiCad PCB | `hardware/exports/gerbers/` |
 
-The local machine used to initialize this repository did not have `kicad-cli` or Blender installed, so no fake exports or placeholder screenshots were created.
+The mechanical-layout render is generated from the KiCad board source. The committed Blender script will generate enclosure renders from the same coordinates when Blender's headless Metal backend is available. These artifacts show the selected design placement, not a photographed physical build or a fabrication-ready routed PCB.
+
+Current completed artifact:
+
+| Artifact | Source | Scope |
+| --- | --- | --- |
+| `macropad-mechanical-layout-3d.png` | `kicad-cli pcb render` | 3D view of the mechanical-layout study; no electrical components, nets, or routing. |
+| `macropad-mechanical-layout.svg` | `kicad-cli pcb export svg` | Top mechanical placement drawing. |
