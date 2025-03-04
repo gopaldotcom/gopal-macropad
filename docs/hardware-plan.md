@@ -2,16 +2,15 @@
 
 ## Design direction
 
-This will be an original compact macropad, not a reproduction of the reference project. The change from the reference is intentionally being decided before schematic work: the final control layout and interface set will be documented here once chosen.
+This will be an original compact macropad, not a reproduction of the reference project. It retains the reference project's controller, expander, five encoders, switch/diode families, and general control layout. The physical changes are an eight-switch version of that layout (three positions removed), a larger display, and a rectangular PCB/case.
 
 ## Decisions needed before KiCad
 
-1. Switch count and physical arrangement.
-2. Whether there are rotary encoders, a display, or both.
-3. Controller board or bare MCU, and its USB connection.
-4. Diode/package preference and the keyboard matrix row/column count.
-5. Board outline, mounting-hole coordinates, USB side, and connector clearance.
-6. Enclosure material, fastener style, and any required cutouts.
+1. Which three switch positions are removed from the reference layout.
+2. Exact larger display module, interface, voltage, physical outline, and viewing-window size.
+3. Matrix row/column assignment for the eight remaining switches and how the five encoders connect through the MCP23017.
+4. Rectangular PCB width/height, corner treatment, mounting-hole coordinates, USB side, and connector clearance.
+5. Enclosure material, fastener style, and display/USB/encoder cutouts.
 
 ## Real screenshots policy
 

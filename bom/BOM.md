@@ -1,16 +1,17 @@
 # Bill of Materials
 
-This is the source-of-truth BOM while the macropad is being designed. Entries are intentionally marked **TBD** until a part number, footprint, and quantity are confirmed from the schematic and PCB.
+This is the source-of-truth BOM while the macropad is being designed. Confirmed choices preserve the electronics used by the reference project; unknown supplier details remain **TBD** until the schematic and PCB are captured.
 
 | Group | Part / specification | Qty. | Footprint / interface | Status | Notes |
 | --- | --- | ---: | --- | --- | --- |
-| Controller | TBD | TBD | TBD | To decide | Choose after the matrix, USB, and firmware path are agreed. |
-| Key switches | TBD | TBD | TBD | To decide | Final count follows the switch layout. |
-| Diodes | TBD | TBD | TBD | To decide | Final package and count follow the matrix. |
-| Rotary encoders | TBD | TBD | TBD | To decide | Optional controls; layout and electrical interface must be confirmed. |
-| Display | TBD | TBD | TBD | To decide | Optional; do not reserve an I²C address or footprint before selection. |
-| USB connector | TBD | TBD | TBD | To decide | Placement drives the enclosure cutout. |
-| Reset / boot control | TBD | TBD | TBD | To decide | Depends on the selected controller. |
+| Controller | Seeed Studio XIAO RP2040 | 1 | XIAO RP2040 module footprint | Chosen | Same controller choice as the reference. |
+| Key switches | Cherry MX-compatible switches | 8 | TBD | Count chosen | Three of the reference's eleven switch positions are removed; exact unit sizes/locations still need marking. |
+| Diodes | Through-hole DO-35 / SOD-27, 7.62 mm horizontal | 8 | DO-35, 7.62 mm horizontal | Count chosen | Same diode package choice; one diode per switch. |
+| Rotary encoders | Alps EC11E, vertical, 20 mm, circular mounting holes | 5 | EC11 vertical | Chosen | Same encoder choice as the reference. |
+| Display | Larger display module, exact part TBD | 1 | TBD | To decide | Must be larger than the reference's 128×64 OLED; confirm module outline, supply voltage, and interface before schematic capture. |
+| I/O expander | MCP23017-SP | 1 | DIP-28, 7.62 mm | Chosen | Same expander choice as the reference. |
+| USB connector | Provided by the XIAO RP2040 module | 1 | Module-mounted | Chosen | Location drives the rectangular enclosure cutout. |
+| Reset / boot control | Provided by the XIAO RP2040 module | 1 | Module-mounted | Chosen | Verify access through the enclosure before finalizing. |
 | Mounting hardware | TBD | TBD | TBD | To decide | Derived from the PCB outline and enclosure strategy. |
 | Case material | TBD | TBD | N/A | To decide | Select only after board dimensions are frozen. |
 

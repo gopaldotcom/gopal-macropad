@@ -6,7 +6,7 @@ The project is intentionally starting with the hardware. Firmware will come late
 
 ## The idea
 
-I want a compact pad that can live next to a keyboard for shortcuts and repeat actions. The exact switch layout, rotary controls, controller, display, and enclosure details are still being chosen, so this repository does not pretend those decisions have been made yet.
+I want a compact pad that can live next to a keyboard for shortcuts and repeat actions. The control arrangement follows the reference project, with three switch positions removed, and the enclosure/PCB will use a rectangular outline. It keeps the same controller, encoder, expander, switch, and diode choices as the reference. The display is intentionally larger, but its exact module has not been selected yet.
 
 ## What is here now
 
@@ -29,6 +29,18 @@ firmware/             Reserved for the later firmware phase
 ## Build notes
 
 The mechanical design will use the final PCB outline, mounting-hole coordinates, component heights, and connector position. That keeps the enclosure useful instead of being a nice-looking but unfittable model.
+
+## Hardware checklist
+
+- [x] Confirm the controls and physical layout direction
+- [x] Choose the controller and electrical interface direction
+- [ ] Select the exact larger display module and footprint
+- [ ] Set rectangular board dimensions and mounting-hole coordinates
+- [ ] Capture the schematic in KiCad
+- [ ] Lay out the PCB and record ERC/DRC results
+- [ ] Export the BOM and manufacturing files
+- [ ] Model the enclosure around the measured board geometry
+- [ ] Add real KiCad and Blender screenshots
 
 ## Status
 
